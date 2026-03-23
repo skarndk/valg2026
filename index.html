@@ -19,6 +19,18 @@
   --amber:   #c08840;
   --border:  #1e1e2e;
   --border2: #252538;
+
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 40px;
+  --sp-6: 48px;
+  --sp-8: 64px;
+
+  --rod-color:   #c0605a;
+  --blaa-color:  #5080c0;
+  --mid-color:   #8c70c0;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,7 +48,7 @@ body {
 .header {
   background: var(--bg2);
   border-bottom: 1px solid var(--border);
-  padding: 36px 24px 28px;
+  padding: var(--sp-6) var(--sp-3) var(--sp-5);
   text-align: center;
 }
 
@@ -44,27 +56,26 @@ body {
   font-size: 11px;
   letter-spacing: 3px;
   color: var(--text2);
-  margin-bottom: 10px;
+  margin-bottom: var(--sp-1);
   font-weight: 400;
+  text-transform: uppercase;
 }
 
 .header-title {
-  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
   font-weight: 700;
   letter-spacing: -1px;
   color: #ffffff;
   line-height: 1.1;
 }
 
-.header-title span {
-  color: var(--accent);
-}
+.header-title span { color: var(--accent); }
 
 .header-date {
   font-size: 12px;
   color: var(--text2);
-  margin-top: 8px;
-  letter-spacing: 1px;
+  margin-top: var(--sp-1);
+  letter-spacing: 0.5px;
 }
 
 /* ── BLOC BAR ────────────────────────── */
@@ -76,7 +87,7 @@ body {
 }
 
 .bloc-item {
-  padding: 16px 18px;
+  padding: var(--sp-3) var(--sp-2);
   text-align: center;
   border-right: 1px solid var(--border);
 }
@@ -84,14 +95,15 @@ body {
 .bloc-item:last-child { border-right: none; }
 
 .bloc-name {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text2);
-  margin-bottom: 6px;
-  letter-spacing: 0.5px;
+  margin-bottom: var(--sp-1);
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .bloc-seats {
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1;
 }
@@ -100,6 +112,7 @@ body {
   font-size: 10px;
   color: var(--text2);
   margin-top: 4px;
+  letter-spacing: 0.5px;
 }
 
 /* ── TABS ────────────────────────────── */
@@ -112,7 +125,7 @@ body {
 }
 
 .nav-tab {
-  padding: 14px 22px;
+  padding: var(--sp-2) var(--sp-3);
   cursor: pointer;
   font-weight: 500;
   font-size: 13px;
@@ -125,15 +138,21 @@ body {
   border-right: none;
   transition: color 0.15s, border-color 0.15s;
   flex-shrink: 0;
+  letter-spacing: 0.2px;
 }
 
 .nav-tab:hover { color: var(--text); }
 .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
+.nav-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
 /* ── SECTIONS ────────────────────────── */
 .section {
   display: none;
-  padding: 32px 24px;
+  padding: var(--sp-5) var(--sp-3) var(--sp-8);
   max-width: 1100px;
   margin: 0 auto;
 }
@@ -149,15 +168,15 @@ body {
 }
 
 .section-title {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   color: var(--text2);
   text-transform: uppercase;
-  margin-bottom: 20px;
+  margin-bottom: var(--sp-4);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sp-2);
 }
 
 .section-title::after {
@@ -172,8 +191,17 @@ body {
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 24px;
-  margin-bottom: 20px;
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+
+.card-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: var(--sp-4);
+  display: block;
 }
 
 /* ── PARTY BADGE ─────────────────────── */
@@ -208,18 +236,19 @@ body {
   background: var(--bg3);
   border: 1px solid var(--border2);
   border-radius: 6px;
-  padding: 8px 12px;
+  padding: var(--sp-1) var(--sp-2);
   font-size: 12px;
   display: none;
   max-width: 200px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
 }
 
 /* ── LEGEND ──────────────────────────── */
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
+  gap: var(--sp-1);
+  margin-top: var(--sp-3);
   justify-content: center;
 }
 
@@ -244,15 +273,15 @@ body {
 .bar-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: var(--sp-2);
+  margin-bottom: 10px;
 }
 
 .bar-label {
-  width: 190px;
+  width: 200px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-1);
   flex-shrink: 0;
 }
 
@@ -277,12 +306,12 @@ body {
   border-radius: 3px;
   display: flex;
   align-items: center;
-  padding-left: 8px;
+  padding-left: var(--sp-1);
   font-size: 11px;
   font-weight: 600;
   color: rgba(255,255,255,0.85);
   min-width: 36px;
-  transition: width 0.5s ease;
+  transition: width 0.6s ease;
 }
 
 .bar-seats {
@@ -295,28 +324,39 @@ body {
 }
 
 /* ── REGERINGSBYGGER ─────────────────── */
+
+/* Sticky coalition status */
 .coalition-status {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 28px 24px;
-  margin-bottom: 20px;
+  padding: var(--sp-4) var(--sp-3);
+  margin-bottom: var(--sp-3);
   text-align: center;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.coalition-status.has-majority {
+  border-color: rgba(42, 140, 90, 0.4);
+  box-shadow: 0 0 0 1px rgba(42, 140, 90, 0.15);
 }
 
 .coalition-label {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--text2);
-  margin-bottom: 10px;
+  margin-bottom: var(--sp-1);
 }
 
 .seat-big {
   font-size: 4rem;
   font-weight: 700;
   line-height: 1;
-  transition: color 0.3s;
+  transition: color 0.4s;
   letter-spacing: -2px;
 }
 
@@ -325,13 +365,19 @@ body {
 
 .majority-msg {
   font-size: 13px;
-  margin-top: 8px;
+  margin-top: var(--sp-1);
   min-height: 22px;
   color: var(--text2);
+  transition: color 0.3s;
+}
+
+.majority-msg.achieved {
+  color: var(--green);
+  font-weight: 500;
 }
 
 .mbar-outer {
-  margin: 16px auto 0;
+  margin: var(--sp-2) auto 0;
   max-width: 400px;
   background: var(--bg3);
   border-radius: 4px;
@@ -342,7 +388,7 @@ body {
 .mbar-fill {
   height: 100%;
   border-radius: 4px;
-  transition: width 0.4s ease, background 0.3s;
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s;
 }
 
 .mbar-line {
@@ -350,7 +396,7 @@ body {
   top: -4px;
   height: calc(100% + 8px);
   width: 1px;
-  background: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.25);
   left: 50.28%;
 }
 
@@ -361,17 +407,17 @@ body {
   color: var(--text2);
   transform: translateX(-50%);
   left: 50.28%;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 .pm-badge {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--sp-2);
   background: var(--bg3);
   border-radius: 8px;
-  padding: 14px 18px;
-  margin-top: 18px;
+  padding: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-3);
   border: 1px solid var(--border2);
 }
 
@@ -383,7 +429,7 @@ body {
 }
 
 .pm-name {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   margin-top: 2px;
 }
@@ -392,17 +438,55 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
+  padding: 4px var(--sp-2);
   border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
-  margin-top: 10px;
+  margin-top: var(--sp-1);
 }
 
+/* Scenarios */
+.quick-scenarios {
+  margin-bottom: var(--sp-3);
+}
+
+.quick-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: var(--sp-1);
+  display: block;
+}
+
+.quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quick-pill {
+  padding: 6px var(--sp-2);
+  border-radius: 14px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text3);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.quick-pill:hover { border-color: var(--accent); color: var(--accent); }
+.quick-pill.reset { margin-left: auto; }
+.quick-pill.reset:hover { border-color: var(--text2); color: var(--text); }
+.quick-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Party pool layout */
 .govt-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: var(--sp-3);
+  align-items: start;
 }
 
 @media (max-width: 720px) { .govt-grid { grid-template-columns: 1fr; } }
@@ -410,9 +494,8 @@ body {
 .pool-wrap, .coalition-wrap {
   background: var(--bg2);
   border-radius: 8px;
-  padding: 16px;
+  padding: var(--sp-2);
   border: 1px solid var(--border);
-  min-height: 180px;
 }
 
 .zone-label {
@@ -420,30 +503,74 @@ body {
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--text2);
-  margin-bottom: 14px;
+  margin-bottom: var(--sp-2);
+  padding: 6px var(--sp-1);
   font-weight: 500;
 }
 
+/* Bloc divider within pool */
+.bloc-group-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: var(--sp-1) var(--sp-1) 6px;
+  margin-top: var(--sp-1);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.bloc-group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.bloc-group-label:first-child { margin-top: 0; }
+
+/* Party cards */
 .party-card {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 10px var(--sp-2);
   background: var(--bg3);
   border-radius: 6px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: border-color 0.15s, background 0.15s;
+  border-left-width: 3px;
+  transition: border-color 0.2s, background 0.2s, transform 0.1s;
   user-select: none;
+  position: relative;
+  outline: none;
 }
 
-.party-card:hover { border-color: var(--border2); }
+.party-card:hover {
+  border-color: var(--border2);
+  border-left-color: inherit; /* keep bloc border */
+}
+
+.party-card:focus-visible {
+  border-color: var(--accent);
+  border-left-color: inherit;
+  box-shadow: 0 0 0 2px rgba(58,123,213,0.25);
+}
+
+.party-card:active { transform: scale(0.99); }
 
 .party-card.in-coalition {
-  border-color: rgba(42, 140, 90, 0.5);
-  background: rgba(42, 140, 90, 0.06);
+  border-color: rgba(42, 140, 90, 0.45);
+  background: rgba(42, 140, 90, 0.07);
+  border-left-color: inherit; /* keep bloc left border */
 }
+
+.party-card.in-coalition:hover {
+  background: rgba(42, 140, 90, 0.1);
+}
+
+/* bloc left border colors applied via inline style */
 
 .pc-info { flex: 1; min-width: 0; }
 
@@ -455,12 +582,12 @@ body {
   text-overflow: ellipsis;
 }
 
-.pc-leader { font-size: 11px; color: var(--text2); margin-top: 1px; }
+.pc-leader { font-size: 11px; color: var(--text2); margin-top: 2px; }
 
 .pc-right { text-align: right; flex-shrink: 0; }
 
 .pc-seats {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1;
 }
@@ -469,39 +596,17 @@ body {
 
 .empty-state {
   text-align: center;
-  padding: 40px 20px;
+  padding: var(--sp-5) var(--sp-3);
   color: var(--text2);
-  font-size: 13px;
-}
-
-/* ── QUICK SCENARIOS ─────────────────── */
-.quick-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-
-.quick-pill {
-  padding: 5px 14px;
-  border-radius: 14px;
-  border: 1px solid var(--border2);
-  background: transparent;
-  cursor: pointer;
   font-size: 12px;
-  color: var(--text3);
-  transition: border-color 0.15s, color 0.15s;
 }
-
-.quick-pill:hover { border-color: var(--accent); color: var(--accent); }
-.quick-pill.clear:hover { border-color: var(--text2); color: var(--text2); }
 
 /* ── HISTORY ─────────────────────────── */
 .history-legend {
   display: flex;
-  gap: 18px;
+  gap: var(--sp-3);
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: var(--sp-4);
 }
 
 .hist-leg-item {
@@ -513,24 +618,24 @@ body {
 }
 
 .hist-leg-dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 2px;
 }
 
-.hist-party-row { margin-bottom: 22px; }
+.hist-party-row { margin-bottom: var(--sp-4); }
 
 .hist-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-1);
   flex-wrap: wrap;
 }
 
 .hist-pname { font-size: 13px; font-weight: 600; }
 
-.hbar-row { display: flex; align-items: center; gap: 8px; }
+.hbar-row { display: flex; align-items: center; gap: var(--sp-1); margin-bottom: 5px; }
 
 .hbar-yr {
   width: 36px;
@@ -572,14 +677,14 @@ body {
 .gl-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 8px;
+  gap: var(--sp-1);
 }
 
 .gl-card {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
+  padding: var(--sp-2) var(--sp-2);
   border-radius: 6px;
   border: 1px solid;
 }
@@ -594,22 +699,31 @@ body {
 /* ── FOOTER ──────────────────────────── */
 .footer {
   text-align: center;
-  padding: 24px;
+  padding: var(--sp-4) var(--sp-3);
   color: var(--text2);
   font-size: 11px;
   border-top: 1px solid var(--border);
-  margin-top: 20px;
   line-height: 2;
 }
 
 /* ── RESPONSIVE ──────────────────────── */
 @media (max-width: 600px) {
+  .header { padding: var(--sp-5) var(--sp-2) var(--sp-4); }
   .header-title { letter-spacing: -0.5px; }
   .bloc-bar { grid-template-columns: repeat(2, 1fr); }
-  .section { padding: 16px; }
+  .section { padding: var(--sp-3) var(--sp-2) var(--sp-6); }
+  .card { padding: var(--sp-2); }
   .seat-big { font-size: 3rem; }
-  .bar-label { width: 120px; }
+  .bar-label { width: 100px; }
   .bar-name { display: none; }
+  .bloc-item { padding: var(--sp-2) var(--sp-1); }
+  .nav-tab { padding: var(--sp-2) var(--sp-2); font-size: 12px; }
+  .pm-badge { flex-direction: column; text-align: center; }
+  .coalition-status { border-radius: 0; margin-left: calc(-1 * var(--sp-2)); margin-right: calc(-1 * var(--sp-2)); }
+}
+
+@media (max-width: 480px) {
+  .quick-pill.reset { margin-left: 0; }
 }
 </style>
 </head>
@@ -617,68 +731,65 @@ body {
 <div id="tooltip"></div>
 
 <!-- HEADER -->
-<div class="header">
-  <div class="header-eyebrow">YouGov for Berlingske · 1–18. marts 2026</div>
+<header class="header">
+  <div class="header-eyebrow">YouGov for Berlingske &middot; 1&ndash;18. marts 2026</div>
   <div class="header-title">Folketingsvalg <span>2026</span></div>
-  <div class="header-date">24. marts 2026 · Mandatfordeling og scenarier</div>
-</div>
+  <div class="header-date">24. marts 2026 &middot; Mandatfordeling og scenarier</div>
+</header>
 
 <!-- BLOC BAR -->
 <div class="bloc-bar">
   <div class="bloc-item">
     <div class="bloc-name">Rød blok</div>
-    <div class="bloc-seats" style="color:#c0605a">85</div>
-    <div class="bloc-sub">A · F · Ø · B · Å</div>
+    <div class="bloc-seats" style="color:var(--rod-color)">85</div>
+    <div class="bloc-sub">A &middot; F &middot; Ø &middot; B &middot; Å</div>
   </div>
   <div class="bloc-item">
     <div class="bloc-name">Midten</div>
-    <div class="bloc-seats" style="color:#8c70c0">10</div>
-    <div class="bloc-sub">M — tungevægt</div>
+    <div class="bloc-seats" style="color:var(--mid-color)">10</div>
+    <div class="bloc-sub">M &mdash; tungevægt</div>
   </div>
   <div class="bloc-item">
     <div class="bloc-name">Blå blok</div>
-    <div class="bloc-seats" style="color:#5080c0">80</div>
-    <div class="bloc-sub">V · Æ · I · C · O · H</div>
+    <div class="bloc-seats" style="color:var(--blaa-color)">80</div>
+    <div class="bloc-sub">V &middot; Æ &middot; I &middot; C &middot; O &middot; H</div>
   </div>
   <div class="bloc-item">
-    <div class="bloc-name">Mandater i alt</div>
+    <div class="bloc-name">I alt</div>
     <div class="bloc-seats" style="color:#8090a0">179</div>
     <div class="bloc-sub">Flertal: 90</div>
   </div>
 </div>
 
 <!-- TABS -->
-<div class="nav-tabs">
-  <button class="nav-tab active" onclick="showTab('mandater',this)">Mandatfordeling</button>
-  <button class="nav-tab" onclick="showTab('regering',this)">Regeringsbygger</button>
-  <button class="nav-tab" onclick="showTab('historik',this)">Historisk sammenligning</button>
-</div>
+<nav class="nav-tabs" role="tablist">
+  <button class="nav-tab active" role="tab" aria-selected="true" onclick="showTab('mandater',this)">Mandatfordeling</button>
+  <button class="nav-tab" role="tab" aria-selected="false" onclick="showTab('regering',this)">Regeringsbygger</button>
+  <button class="nav-tab" role="tab" aria-selected="false" onclick="showTab('historik',this)">Historisk sammenligning</button>
+</nav>
 
 <!-- MANDATFORDELING -->
-<div class="section active" id="sec-mandater">
+<div class="section active" id="sec-mandater" role="tabpanel">
   <div class="section-title">Parlamentets sammensætning</div>
 
   <div class="card">
-    <div style="text-align:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:20px;">
-      Folketing · 179 mandater · Flertal: 90
-    </div>
+    <span class="card-label">Folketing &middot; 179 mandater &middot; Flertal: 90</span>
     <svg class="hemicycle-svg" viewBox="0 0 760 400" id="hemicycle-svg"></svg>
     <div class="legend" id="hemicycle-legend"></div>
   </div>
 
   <div class="card">
-    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:20px;">
-      Meningsmåling · YouGov 1–18. marts 2026
-    </div>
+    <span class="card-label">Meningsmåling &middot; YouGov 1–18. marts 2026</span>
     <div id="poll-bars"></div>
   </div>
 </div>
 
 <!-- REGERINGSBYGGER -->
-<div class="section" id="sec-regering">
+<div class="section" id="sec-regering" role="tabpanel">
   <div class="section-title">Byg en koalition</div>
 
-  <div class="coalition-status">
+  <!-- Sticky coalition summary -->
+  <div class="coalition-status" id="coalition-status-box">
     <div class="coalition-label">Koalitionens mandater</div>
     <div class="seat-big no-majority" id="coalition-seat-count">0</div>
     <div class="majority-msg" id="majority-msg">Klik på partier for at bygge en koalition</div>
@@ -699,17 +810,20 @@ body {
     </div>
   </div>
 
-  <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;">Hurtige scenarier</div>
-  <div class="quick-row">
-    <button class="quick-pill" onclick="setScenario('rod')">Rød flertal</button>
-    <button class="quick-pill" onclick="setScenario('blaa')">Blå flertal</button>
-    <button class="quick-pill" onclick="setScenario('midter')">Bred midterregering</button>
-    <button class="quick-pill clear" onclick="clearCoalition()">Ryd</button>
+  <!-- Quick scenarios -->
+  <div class="quick-scenarios">
+    <span class="quick-label">Hurtige scenarier</span>
+    <div class="quick-row">
+      <button class="quick-pill" onclick="setScenario('rod')">Rød flertal</button>
+      <button class="quick-pill" onclick="setScenario('blaa')">Blå flertal</button>
+      <button class="quick-pill" onclick="setScenario('midter')">Bred midterregering</button>
+      <button class="quick-pill reset" onclick="nulstil()">Nulstil</button>
+    </div>
   </div>
 
   <div class="govt-grid">
     <div class="pool-wrap">
-      <div class="zone-label">Alle partier — klik for at tilføje</div>
+      <div class="zone-label">Alle partier</div>
       <div id="party-pool"></div>
     </div>
     <div class="coalition-wrap">
@@ -722,8 +836,8 @@ body {
 </div>
 
 <!-- HISTORIK -->
-<div class="section" id="sec-historik">
-  <div class="section-title">Valgresultater 2019 · 2022 · 2026</div>
+<div class="section" id="sec-historik" role="tabpanel">
+  <div class="section-title">Valgresultater 2019 &middot; 2022 &middot; 2026</div>
 
   <div class="card">
     <div class="history-legend">
@@ -735,48 +849,51 @@ body {
   </div>
 
   <div class="card">
-    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:20px;">
-      Bevægelser · 2022 til 2026
-    </div>
+    <span class="card-label">Bevægelser &middot; 2022 til 2026</span>
     <div class="gl-grid" id="gl-grid"></div>
   </div>
 </div>
 
-<div class="footer">
-  <div>Data: YouGov for Berlingske, 1–18. marts 2026 · Historik: Danmarks Statistik</div>
-  <div>Mandater beregnet efter d'Hondts metode · 175 valgkredsmandater + 4 fra Grønland/Færøerne</div>
-</div>
+<footer class="footer">
+  <div>Data: YouGov for Berlingske, 1–18. marts 2026 &middot; Historik: Danmarks Statistik</div>
+  <div>Mandater beregnet efter d'Hondts metode &middot; 175 valgkredsmandater + 4 fra Grønland/Færøerne</div>
+</footer>
 
 <script>
 // ════════════════════════════
 // DATA
 // ════════════════════════════
 const PARTIES = [
-  { id:'A', name:'Socialdemokratiet',    pct:21.4, seats:38, color:'#a83030', textColor:'#fff', bloc:'rød',    leader:'Mette Frederiksen'    },
-  { id:'F', name:'SF',                   pct:13.6, seats:24, color:'#b8003a', textColor:'#fff', bloc:'rød',    leader:'Pia Olsen Dyhr'       },
-  { id:'O', name:'Dansk Folkeparti',     pct:10.1, seats:18, color:'#1e3a5f', textColor:'#fff', bloc:'blå',    leader:'Morten Messerschmidt' },
-  { id:'I', name:'Liberal Alliance',     pct:9.8,  seats:17, color:'#9e7e18', textColor:'#fff', bloc:'blå',    leader:'Alex Vanopslagh'      },
-  { id:'V', name:'Venstre',              pct:9.3,  seats:16, color:'#1a3d8f', textColor:'#fff', bloc:'blå',    leader:'Troels Lund Poulsen'  },
-  { id:'C', name:'Konservative',         pct:7.7,  seats:14, color:'#1a4f1a', textColor:'#fff', bloc:'blå',    leader:'Søren Pape Poulsen'   },
-  { id:'Ø', name:'Enhedslisten',         pct:6.3,  seats:11, color:'#8a1515', textColor:'#fff', bloc:'rød',    leader:'Mai Villadsen'        },
-  { id:'Æ', name:'Danmarksdemokraterne', pct:6.2,  seats:11, color:'#b84008', textColor:'#fff', bloc:'blå',    leader:'Inger Støjberg'       },
-  { id:'M', name:'Moderaterne',          pct:5.8,  seats:10, color:'#5a22b0', textColor:'#fff', bloc:'midten', leader:'Lars Løkke Rasmussen'  },
-  { id:'B', name:'Radikale Venstre',     pct:4.7,  seats:8,  color:'#6a1aaa', textColor:'#fff', bloc:'rød',    leader:'Martin Lidegaard'     },
-  { id:'Å', name:'Alternativet',         pct:2.3,  seats:4,  color:'#186830', textColor:'#fff', bloc:'rød',    leader:'Torsten Gejl'         },
-  { id:'H', name:'Borgernes Parti',      pct:2.3,  seats:4,  color:'#0a7870', textColor:'#fff', bloc:'blå',    leader:'Sikandar Siddique'    },
+  // Rød blok (sorted by seats desc)
+  { id:'A', name:'Socialdemokratiet',    pct:21.4, seats:38, color:'#a83030', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Mette Frederiksen'    },
+  { id:'F', name:'SF',                   pct:13.6, seats:24, color:'#b8003a', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Pia Olsen Dyhr'       },
+  { id:'Ø', name:'Enhedslisten',         pct:6.3,  seats:11, color:'#8a1515', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Mai Villadsen'        },
+  { id:'B', name:'Radikale Venstre',     pct:4.7,  seats:8,  color:'#6a1aaa', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Martin Lidegaard'     },
+  { id:'Å', name:'Alternativet',         pct:2.3,  seats:4,  color:'#186830', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Torsten Gejl'         },
+  // Blå blok (sorted by seats desc)
+  { id:'O', name:'Dansk Folkeparti',     pct:10.1, seats:18, color:'#1e3a5f', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Morten Messerschmidt' },
+  { id:'I', name:'Liberal Alliance',     pct:9.8,  seats:17, color:'#9e7e18', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Alex Vanopslagh'      },
+  { id:'V', name:'Venstre',              pct:9.3,  seats:16, color:'#1a3d8f', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Troels Lund Poulsen'  },
+  { id:'C', name:'Konservative',         pct:7.7,  seats:14, color:'#1a4f1a', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Søren Pape Poulsen'   },
+  { id:'Æ', name:'Danmarksdemokraterne', pct:6.2,  seats:11, color:'#b84008', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Inger Støjberg'       },
+  { id:'H', name:'Borgernes Parti',      pct:2.3,  seats:4,  color:'#0a7870', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Sikandar Siddique'    },
+  // Midten
+  { id:'M', name:'Moderaterne',          pct:5.8,  seats:10, color:'#5a22b0', textColor:'#fff', bloc:'midten', blocColor:'var(--mid-color)',  leader:'Lars Løkke Rasmussen'  },
 ];
 
+// Hemicycle order: left (Ø) → right (O) politically
+const POL_ORDER = ['Ø','Å','F','A','B','M','H','V','I','C','Æ','O'];
+
+// Historical data
 const S22 = { A:50, V:23, M:16, F:15, Æ:14, I:14, C:10, Ø:9, B:7, Å:6, O:5 };
 const P22 = { A:27.5, V:13.3, M:9.3, F:8.3, Æ:8.1, I:7.9, C:5.5, Ø:5.1, B:3.8, Å:3.3, O:2.6 };
 const P19 = { A:25.9, V:23.4, O:8.7, F:7.7, Ø:6.9, B:8.6, I:2.3, C:6.6, Å:3.0 };
-
-const POL_ORDER = ['Ø','Å','F','A','B','M','H','V','I','C','Æ','O'];
 
 let coalition = new Set();
 
 function getParty(id) { return PARTIES.find(p => p.id === id); }
 
-function blocColor(bloc) {
+function blocDisplayColor(bloc) {
   if (bloc === 'rød') return '#c0605a';
   if (bloc === 'blå') return '#5080c0';
   return '#8c70c0';
@@ -795,6 +912,7 @@ function buildHemicycle() {
   let diff = 179 - counts.reduce((a, b) => a + b, 0);
   counts[counts.length - 1] += diff;
 
+  // Build seat list in political order (left to right)
   const seatList = [];
   for (const pid of POL_ORDER) {
     const p = PARTIES.find(x => x.id === pid);
@@ -811,18 +929,19 @@ function buildHemicycle() {
     const r = RADII[row];
     const n = counts[row];
     for (let i = 0; i < n; i++) {
+      // angle goes π (left) → 0 (right), so left-wing parties fill left side
       const angle = Math.PI - (i / Math.max(n - 1, 1)) * Math.PI;
       const x = CX + r * Math.cos(angle);
       const y = CY - r * Math.sin(angle);
       const p = seatList[seatIdx] || gf;
       seatIdx++;
-      const title = p.seats ? `${p.id} — ${p.name}` : p.name;
-      svgContent += `<circle class="seat-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT_R}" fill="${p.color}" opacity="0.9" data-tip="${title}" />`;
+      const title = p.seats ? `${p.id} \u2014 ${p.name}` : p.name;
+      svgContent += `<circle class="seat-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT_R}" fill="${p.color}" opacity="0.9" data-tip="${title}" style="cursor:default;" />`;
     }
   }
 
   // Majority line
-  svgContent += `<line x1="${CX}" y1="${CY - RADII[0] + 8}" x2="${CX}" y2="${CY - RADII[RADII.length-1] - 8}" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="4,4"/>`;
+  svgContent += `<line x1="${CX}" y1="${CY - RADII[0] + 8}" x2="${CX}" y2="${CY - RADII[RADII.length-1] - 8}" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>`;
   svgContent += `<text x="${CX}" y="${CY - RADII[RADII.length-1] - 14}" text-anchor="middle" fill="#6b7280" font-size="9" font-family="sans-serif" letter-spacing="1.5">FLERTAL 90</text>`;
 
   svg.innerHTML = svgContent;
@@ -877,64 +996,118 @@ function buildPollBars() {
 }
 
 // ════════════════════════════
-// PARTY POOL
+// PARTY POOL — sorted by bloc (rød → blå → midten), then seats desc
 // ════════════════════════════
+const BLOC_ORDER_MAP = { rød: 0, blå: 1, midten: 2 };
+const BLOC_LABELS = { rød: 'Rød blok', blå: 'Blå blok', midten: 'Midten' };
+
 function buildPartyPool() {
+  const poolSorted = [...PARTIES].sort((a, b) => {
+    const oa = BLOC_ORDER_MAP[a.bloc] ?? 9;
+    const ob = BLOC_ORDER_MAP[b.bloc] ?? 9;
+    if (oa !== ob) return oa - ob;
+    return b.seats - a.seats;
+  });
+
   let html = '';
-  for (const p of PARTIES) {
+  let currentBloc = null;
+  for (const p of poolSorted) {
+    if (p.bloc !== currentBloc) {
+      currentBloc = p.bloc;
+      const labelColor = blocDisplayColor(p.bloc);
+      html += `<div class="bloc-group-label" style="color:${labelColor};">${BLOC_LABELS[p.bloc]}</div>`;
+    }
     const inCoal = coalition.has(p.id);
-    html += `<div class="party-card ${inCoal ? 'in-coalition' : ''}" onclick="toggleParty('${p.id}')" id="card-${p.id}">
-      <div class="p-badge" style="background:${p.color};color:${p.textColor};">${p.id}</div>
-      <div class="pc-info">
-        <div class="pc-name">${p.name}</div>
-        <div class="pc-leader">${p.leader}</div>
-      </div>
-      <div class="pc-right">
-        <div class="pc-seats" style="color:${p.color};">${p.seats}</div>
-        <div class="pc-bloc" style="color:${blocColor(p.bloc)};">${p.bloc}</div>
-      </div>
-    </div>`;
+    const blocBorderColor = blocDisplayColor(p.bloc);
+    html += makePartyCard(p, inCoal, blocBorderColor, true);
   }
   document.getElementById('party-pool').innerHTML = html;
+
+  // Attach keyboard handlers
+  document.querySelectorAll('#party-pool .party-card').forEach(card => {
+    card.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        toggleParty(card.dataset.id);
+      }
+    });
+  });
+}
+
+function makePartyCard(p, inCoal, blocBorderColor, withId) {
+  const idAttr = withId ? `id="card-${p.id}"` : '';
+  const dataId = `data-id="${p.id}"`;
+  return `<div class="party-card ${inCoal ? 'in-coalition' : ''}"
+    ${idAttr} ${dataId}
+    onclick="toggleParty('${p.id}')"
+    tabindex="0"
+    role="checkbox"
+    aria-checked="${inCoal}"
+    aria-label="${p.name}, ${p.seats} mandater"
+    style="border-left-color:${blocBorderColor};">
+    <div class="p-badge" style="background:${p.color};color:${p.textColor};">${p.id}</div>
+    <div class="pc-info">
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-leader">${p.leader}</div>
+    </div>
+    <div class="pc-right">
+      <div class="pc-seats" style="color:${p.color};">${p.seats}</div>
+      <div class="pc-bloc" style="color:${blocDisplayColor(p.bloc)};">${p.bloc}</div>
+    </div>
+  </div>`;
 }
 
 function renderCoalitionList() {
   const list = document.getElementById('coalition-list');
   if (coalition.size === 0) {
     list.innerHTML = `<div class="empty-state">Ingen partier valgt endnu</div>`;
+    updateCoalitionStatus(0, null);
     return;
   }
+
+  // Sort coalition list same way as pool
+  const coalitionParties = [...coalition].map(id => getParty(id)).filter(Boolean).sort((a, b) => {
+    const oa = BLOC_ORDER_MAP[a.bloc] ?? 9;
+    const ob = BLOC_ORDER_MAP[b.bloc] ?? 9;
+    if (oa !== ob) return oa - ob;
+    return b.seats - a.seats;
+  });
+
   let html = '';
   let totalSeats = 0;
   let largest = null;
-  for (const pid of coalition) {
-    const p = getParty(pid);
-    if (!p) continue;
+
+  for (const p of coalitionParties) {
     totalSeats += p.seats;
     if (!largest || p.seats > largest.seats) largest = p;
-    html += `<div class="party-card in-coalition" onclick="toggleParty('${p.id}')">
-      <div class="p-badge" style="background:${p.color};color:${p.textColor};">${p.id}</div>
-      <div class="pc-info">
-        <div class="pc-name">${p.name}</div>
-        <div class="pc-leader">${p.leader}</div>
-      </div>
-      <div class="pc-right">
-        <div class="pc-seats" style="color:${p.color};">${p.seats}</div>
-        <div class="pc-bloc" style="color:${blocColor(p.bloc)};">${p.bloc}</div>
-      </div>
-    </div>`;
+    const blocBorderColor = blocDisplayColor(p.bloc);
+    html += makePartyCard(p, true, blocBorderColor, false);
   }
+
   list.innerHTML = html;
+
+  // Keyboard handlers for coalition list
+  list.querySelectorAll('.party-card').forEach(card => {
+    card.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        toggleParty(card.dataset.id);
+      }
+    });
+  });
+
   updateCoalitionStatus(totalSeats, largest);
 }
 
 function updateCoalitionStatus(totalSeats, largest) {
-  const counter = document.getElementById('coalition-seat-count');
-  const msg = document.getElementById('majority-msg');
-  const mbar = document.getElementById('mbar-fill');
-  const pmArea = document.getElementById('pm-area');
+  const counter   = document.getElementById('coalition-seat-count');
+  const msg       = document.getElementById('majority-msg');
+  const mbar      = document.getElementById('mbar-fill');
+  const pmArea    = document.getElementById('pm-area');
+  const statusBox = document.getElementById('coalition-status-box');
 
-  counter.textContent = totalSeats;
+  // Animate counter
+  animateCounter(counter, totalSeats);
 
   const pct = Math.min(totalSeats / 179 * 100, 100);
   mbar.style.width = pct.toFixed(1) + '%';
@@ -942,12 +1115,18 @@ function updateCoalitionStatus(totalSeats, largest) {
   if (totalSeats >= 90) {
     counter.className = 'seat-big has-majority';
     mbar.style.background = 'var(--green)';
-    msg.innerHTML = `<span style="color:var(--green);font-weight:600;">Flertal opnået</span> · +${totalSeats - 90} over grænsen`;
+    msg.className = 'majority-msg achieved';
+    msg.innerHTML = `Flertal opnået &middot; +${totalSeats - 90} over grænsen`;
+    statusBox.classList.add('has-majority');
   } else {
     counter.className = 'seat-big no-majority';
     mbar.style.background = 'var(--amber)';
+    msg.className = 'majority-msg';
     const need = 90 - totalSeats;
-    msg.textContent = `Mangler ${need} mandater til flertal`;
+    msg.textContent = totalSeats === 0
+      ? 'Klik på partier for at bygge en koalition'
+      : `Mangler ${need} mandat${need === 1 ? '' : 'er'} til flertal`;
+    statusBox.classList.remove('has-majority');
   }
 
   if (largest && coalition.size > 0) {
@@ -972,19 +1151,44 @@ function updateCoalitionStatus(totalSeats, largest) {
     else if (blaaSeats > rodSeats && blaaSeats > midSeats) { bTag = 'Blå-ledet regering'; bColor = '#5080c0'; }
     else { bTag = 'Bred midterregering'; bColor = '#8c70c0'; }
 
-    document.getElementById('bloc-tag-wrap').innerHTML = `<div><span class="bloc-tag" style="background:${bColor}18;color:${bColor};border:1px solid ${bColor}40;">${bTag}</span></div>`;
+    document.getElementById('bloc-tag-wrap').innerHTML =
+      `<div><span class="bloc-tag" style="background:${bColor}18;color:${bColor};border:1px solid ${bColor}40;">${bTag}</span></div>`;
   } else {
     pmArea.style.display = 'none';
   }
 }
 
+// Animate seat counter
+function animateCounter(el, target) {
+  const current = parseInt(el.textContent) || 0;
+  if (current === target) return;
+  const diff = target - current;
+  const steps = Math.min(Math.abs(diff), 12);
+  let step = 0;
+  const interval = setInterval(() => {
+    step++;
+    const val = Math.round(current + (diff * step / steps));
+    el.textContent = val;
+    if (step >= steps) {
+      el.textContent = target;
+      clearInterval(interval);
+    }
+  }, 25);
+}
+
 function toggleParty(id) {
   if (coalition.has(id)) coalition.delete(id);
   else coalition.add(id);
+
+  // Update pool card state
   const card = document.getElementById('card-' + id);
-  if (card) card.classList.toggle('in-coalition', coalition.has(id));
+  if (card) {
+    const inCoal = coalition.has(id);
+    card.classList.toggle('in-coalition', inCoal);
+    card.setAttribute('aria-checked', inCoal);
+  }
+
   renderCoalitionList();
-  buildPartyPool();
 }
 
 function setScenario(type) {
@@ -1000,14 +1204,17 @@ function setScenario(type) {
   renderCoalitionList();
 }
 
-function clearCoalition() {
+function nulstil() {
   coalition.clear();
   buildPartyPool();
-  renderCoalitionList();
+  document.getElementById('coalition-list').innerHTML = `<div class="empty-state">Ingen partier valgt endnu</div>`;
   document.getElementById('coalition-seat-count').textContent = '0';
   document.getElementById('majority-msg').textContent = 'Klik på partier for at bygge en koalition';
+  document.getElementById('majority-msg').className = 'majority-msg';
   document.getElementById('mbar-fill').style.width = '0%';
+  document.getElementById('mbar-fill').style.background = 'var(--amber)';
   document.getElementById('pm-area').style.display = 'none';
+  document.getElementById('coalition-status-box').classList.remove('has-majority');
 }
 
 // ════════════════════════════
@@ -1026,7 +1233,7 @@ function buildHistory() {
 
     if (p19 != null) {
       const w = (p19 / maxPct * 100).toFixed(1);
-      bars += `<div class="hbar-row" style="margin-bottom:4px;">
+      bars += `<div class="hbar-row">
         <div class="hbar-yr">2019</div>
         <div class="hbar-bg"><div class="hbar-fill" style="width:${w}%;background:#3d4f66;">${p19}%</div></div>
         <div class="hbar-pct">${p19}%</div>
@@ -1035,7 +1242,7 @@ function buildHistory() {
 
     if (p22 != null) {
       const w = (p22 / maxPct * 100).toFixed(1);
-      bars += `<div class="hbar-row" style="margin-bottom:4px;">
+      bars += `<div class="hbar-row">
         <div class="hbar-yr">2022</div>
         <div class="hbar-bg"><div class="hbar-fill" style="width:${w}%;background:#5a7080;">${p22}%</div></div>
         <div class="hbar-pct">${p22}%</div>
@@ -1080,15 +1287,15 @@ function buildGainersLosers() {
     const isUp = diff > 0.2;
     const isDn = diff < -0.2;
     const sign = diff > 0 ? '+' : '';
-    const bgColor   = isUp ? 'rgba(42,140,90,0.06)'   : isDn ? 'rgba(160,50,50,0.06)'   : 'rgba(50,50,70,0.04)';
-    const bdrColor  = isUp ? 'rgba(42,140,90,0.25)'   : isDn ? 'rgba(160,50,50,0.25)'   : 'rgba(60,60,80,0.3)';
-    const diffColor = isUp ? 'var(--green)'            : isDn ? '#a03232'                : 'var(--text2)';
-    const seatStr   = diffSeats > 0 ? `+${diffSeats} md.` : diffSeats < 0 ? `${diffSeats} md.` : `0 md.`;
+    const bgColor   = isUp ? 'rgba(42,140,90,0.06)'  : isDn ? 'rgba(160,50,50,0.06)'  : 'rgba(50,50,70,0.04)';
+    const bdrColor  = isUp ? 'rgba(42,140,90,0.25)'  : isDn ? 'rgba(160,50,50,0.25)'  : 'rgba(60,60,80,0.3)';
+    const diffColor = isUp ? 'var(--green)'           : isDn ? '#a03232'               : 'var(--text2)';
+    const seatStr   = diffSeats > 0 ? `+${diffSeats} md.` : diffSeats < 0 ? `${diffSeats} md.` : `\u00b10 md.`;
     html += `<div class="gl-card" style="background:${bgColor};border-color:${bdrColor};">
       <div class="p-badge" style="background:${p.color};color:${p.textColor};">${p.id}</div>
       <div class="gl-info">
         <div class="gl-name">${p.name}</div>
-        <div class="gl-sub">${old}% → ${p.pct}%</div>
+        <div class="gl-sub">${old}% &rarr; ${p.pct}%</div>
       </div>
       <div class="gl-diff">
         <div class="gl-pct" style="color:${diffColor};">${sign}${diff.toFixed(1)}%</div>
@@ -1104,9 +1311,13 @@ function buildGainersLosers() {
 // ════════════════════════════
 function showTab(tab, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
   document.getElementById('sec-' + tab).classList.add('active');
   btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
 }
 
 // ════════════════════════════

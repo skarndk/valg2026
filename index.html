@@ -725,6 +725,109 @@ body {
 @media (max-width: 480px) {
   .quick-pill.reset { margin-left: 0; }
 }
+
+/* ── POLL SELECTOR ───────────────────── */
+.poll-selector-bar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px var(--sp-3);
+}
+
+.poll-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.poll-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  text-align: left;
+}
+
+.poll-pill:hover {
+  border-color: rgba(58,123,213,0.35);
+  background: rgba(58,123,213,0.04);
+}
+
+.poll-pill.active {
+  border-color: rgba(58,123,213,0.55);
+  background: rgba(58,123,213,0.07);
+}
+
+.poll-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pp-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text3);
+  line-height: 1.2;
+}
+
+.poll-pill.active .pp-name {
+  color: var(--accent);
+}
+
+.pp-meta {
+  font-size: 10px;
+  color: var(--text2);
+  margin-top: 3px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* Exit poll pill — distinct but not garish */
+.poll-pill.exitpoll {
+  border-color: rgba(192,120,60,0.35);
+}
+
+.poll-pill.exitpoll .pp-name {
+  color: #c8904a;
+}
+
+.poll-pill.exitpoll .pp-meta {
+  color: rgba(200,144,74,0.7);
+}
+
+.poll-pill.exitpoll:hover {
+  border-color: rgba(192,120,60,0.6);
+  background: rgba(192,120,60,0.05);
+}
+
+.poll-pill.exitpoll.active {
+  border-color: rgba(192,120,60,0.75);
+  background: rgba(192,120,60,0.09);
+}
+
+.poll-pill.exitpoll.active .pp-name {
+  color: #d4a060;
+}
+
+.ep-badge {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #c8904a;
+  border: 1px solid rgba(192,120,60,0.4);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
 </style>
 </head>
 <body>
@@ -732,10 +835,15 @@ body {
 
 <!-- HEADER -->
 <header class="header">
-  <div class="header-eyebrow">YouGov for Berlingske &middot; 1&ndash;18. marts 2026</div>
+  <div class="header-eyebrow" id="header-eyebrow">Exit Poll &middot; DR/Epinion &middot; 24. marts 2026, kl. 20:00</div>
   <div class="header-title">Folketingsvalg <span>2026</span></div>
   <div class="header-date">24. marts 2026 &middot; Mandatfordeling og scenarier</div>
 </header>
+
+<!-- POLL SELECTOR -->
+<div class="poll-selector-bar">
+  <div class="poll-selector" id="poll-selector"></div>
+</div>
 
 <!-- BLOC BAR -->
 <div class="bloc-bar">
@@ -779,7 +887,7 @@ body {
   </div>
 
   <div class="card">
-    <span class="card-label">Meningsmåling &middot; YouGov 1–18. marts 2026</span>
+    <span class="card-label" id="poll-bars-label">Exit Poll &middot; DR/Epinion &middot; 24. marts 2026, kl. 20:00</span>
     <div id="poll-bars"></div>
   </div>
 </div>
@@ -855,31 +963,118 @@ body {
 </div>
 
 <footer class="footer">
-  <div>Data: YouGov for Berlingske, 1–18. marts 2026 &middot; Historik: Danmarks Statistik</div>
-  <div>Mandater beregnet efter d'Hondts metode &middot; 175 valgkredsmandater + 4 fra Grønland/Færøerne</div>
+  <div id="footer-source">Data: Exit Poll DR/Epinion, 24. marts 2026, kl. 20:00 &middot; Historik: Danmarks Statistik</div>
+  <div>Mandater: exit poll er officielle DR-tal &middot; øvrige beregnet efter d'Hondts metode &middot; 175 + 4 fra Grønland/Færøerne</div>
 </footer>
 
 <script>
 // ════════════════════════════
 // DATA
 // ════════════════════════════
-const PARTIES = [
-  // Rød blok (sorted by seats desc)
-  { id:'A', name:'Socialdemokratiet',    pct:21.4, seats:38, color:'#a83030', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Mette Frederiksen'    },
-  { id:'F', name:'SF',                   pct:13.6, seats:24, color:'#b8003a', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Pia Olsen Dyhr'       },
-  { id:'Ø', name:'Enhedslisten',         pct:6.3,  seats:11, color:'#8a1515', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Mai Villadsen'        },
-  { id:'B', name:'Radikale Venstre',     pct:4.7,  seats:8,  color:'#6a1aaa', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Martin Lidegaard'     },
-  { id:'Å', name:'Alternativet',         pct:2.3,  seats:4,  color:'#186830', textColor:'#fff', bloc:'rød',    blocColor:'var(--rod-color)',  leader:'Torsten Gejl'         },
-  // Blå blok (sorted by seats desc)
-  { id:'O', name:'Dansk Folkeparti',     pct:10.1, seats:18, color:'#1e3a5f', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Morten Messerschmidt' },
-  { id:'I', name:'Liberal Alliance',     pct:9.8,  seats:17, color:'#9e7e18', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Alex Vanopslagh'      },
-  { id:'V', name:'Venstre',              pct:9.3,  seats:16, color:'#1a3d8f', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Troels Lund Poulsen'  },
-  { id:'C', name:'Konservative',         pct:7.7,  seats:14, color:'#1a4f1a', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Søren Pape Poulsen'   },
-  { id:'Æ', name:'Danmarksdemokraterne', pct:6.2,  seats:11, color:'#b84008', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Inger Støjberg'       },
-  { id:'H', name:'Borgernes Parti',      pct:2.3,  seats:4,  color:'#0a7870', textColor:'#fff', bloc:'blå',    blocColor:'var(--blaa-color)', leader:'Sikandar Siddique'    },
-  // Midten
-  { id:'M', name:'Moderaterne',          pct:5.8,  seats:10, color:'#5a22b0', textColor:'#fff', bloc:'midten', blocColor:'var(--mid-color)',  leader:'Lars Løkke Rasmussen'  },
+
+// Exit poll: exact DR/Epinion seat counts (official, not recalculated)
+const EXIT_POLL_SEATS = { A:34, F:20, I:18, V:16, M:14, Æ:14, O:13, C:13, Ø:11, B:11, Å:7, H:4 };
+const EXIT_POLL_PCT   = { A:19.2, F:11.4, I:10.5, V:9.3, M:8.2, Æ:7.8, O:7.5, C:7.1, Ø:6.4, B:6.0, Å:4.1, H:2.1 };
+
+// Pre-election poll percentages
+const POLL_DATA = {
+  yougov:   { A:21.4, V:9.3,  M:5.8, F:13.6, Æ:6.2, I:9.8,  C:7.7, Ø:6.3, B:4.7, Å:2.3, O:10.1, H:2.3 },
+  megafon:  { A:21.9, V:9.5,  M:6.5, F:13.0, Æ:6.7, I:11.0, C:6.5, Ø:5.3, B:6.3, Å:2.8, O:7.7,  H:2.7 },
+  epinion:  { A:21.2, V:9.3,  M:5.7, F:12.4, Æ:7.4, I:11.6, C:7.1, Ø:6.5, B:5.7, Å:1.8, O:8.4,  H:2.8 },
+  voxmeter: { A:21.0, V:8.9,  M:6.9, F:13.4, Æ:7.7, I:11.0, C:6.9, Ø:6.3, B:6.2, Å:2.2, O:6.1,  H:3.3 },
+  verian:   { A:23.7, V:9.7,  M:5.2, F:13.4, Æ:7.5, I:9.5,  C:7.3, Ø:6.5, B:5.6, Å:2.4, O:7.0,  H:2.2 },
+};
+
+// Compute gennemsnit (average of the 5 pre-election polls)
+(function() {
+  const keys = Object.keys(POLL_DATA.yougov);
+  const sources = Object.values(POLL_DATA);
+  const avg = {};
+  for (const k of keys) {
+    avg[k] = Math.round(sources.reduce((s, d) => s + d[k], 0) / sources.length * 10) / 10;
+  }
+  POLL_DATA.gennemsnit = avg;
+})();
+
+const POLL_META = [
+  { id:'exitpoll',   name:'Exit Poll — DR/Epinion', date:'24. mar. 2026, kl. 20:00', n:'Officiel', isExitPoll: true },
+  { id:'gennemsnit', name:'Gennemsnit',  date:'mar. 2026',       n:'5 målinger' },
+  { id:'yougov',     name:'YouGov',      date:'1–18. mar.', n:'n=4.966' },
+  { id:'megafon',    name:'Megafon',     date:'17–18. mar.',n:'n=1.010' },
+  { id:'epinion',    name:'Epinion',     date:'15–17. mar.',n:'n=1.969' },
+  { id:'voxmeter',   name:'Voxmeter',   date:'14–16. mar.',n:'n=1.043' },
+  { id:'verian',     name:'Verian',     date:'8–11. mar.', n:'n=1.787' },
 ];
+
+let currentPollId = 'exitpoll';
+
+// D'Hondt seat allocation: 175 kredsmandat seats
+function calcSeats(pollId) {
+  // Exit poll: use exact official DR seat numbers
+  if (pollId === 'exitpoll') return { ...EXIT_POLL_SEATS };
+
+  const pct = POLL_DATA[pollId];
+  const THRESHOLD = 2.0;
+  const TOTAL = 175;
+
+  // Filter above threshold
+  const eligible = Object.entries(pct).filter(([,v]) => v >= THRESHOLD);
+  const totalPct = eligible.reduce((s,[,v]) => s + v, 0);
+
+  // Scale percentages to only include eligible parties
+  const votes = {};
+  for (const [id, v] of eligible) votes[id] = v / totalPct;
+
+  // D'Hondt
+  const seats = {};
+  for (const [id] of eligible) seats[id] = 0;
+
+  for (let s = 0; s < TOTAL; s++) {
+    let best = null, bestQ = -1;
+    for (const [id, v] of Object.entries(votes)) {
+      const q = v / (seats[id] + 1);
+      if (q > bestQ) { bestQ = q; best = id; }
+    }
+    seats[best]++;
+  }
+
+  return seats;
+}
+
+function getPct(pollId) {
+  if (pollId === 'exitpoll') return EXIT_POLL_PCT;
+  return POLL_DATA[pollId];
+}
+
+// Party static config (color, name, bloc, leader) — pct/seats are dynamic
+const PARTY_CONFIG = [
+  { id:'A', name:'Socialdemokratiet',    color:'#a83030', textColor:'#fff', bloc:'rød',    leader:'Mette Frederiksen'    },
+  { id:'F', name:'SF',                   color:'#b8003a', textColor:'#fff', bloc:'rød',    leader:'Pia Olsen Dyhr'       },
+  { id:'Ø', name:'Enhedslisten',         color:'#8a1515', textColor:'#fff', bloc:'rød',    leader:'Mai Villadsen'        },
+  { id:'B', name:'Radikale Venstre',     color:'#6a1aaa', textColor:'#fff', bloc:'rød',    leader:'Martin Lidegaard'     },
+  { id:'Å', name:'Alternativet',         color:'#186830', textColor:'#fff', bloc:'rød',    leader:'Torsten Gejl'         },
+  { id:'O', name:'Dansk Folkeparti',     color:'#1e3a5f', textColor:'#fff', bloc:'blå',    leader:'Morten Messerschmidt' },
+  { id:'I', name:'Liberal Alliance',     color:'#9e7e18', textColor:'#fff', bloc:'blå',    leader:'Alex Vanopslagh'      },
+  { id:'V', name:'Venstre',              color:'#1a3d8f', textColor:'#fff', bloc:'blå',    leader:'Troels Lund Poulsen'  },
+  { id:'C', name:'Konservative',         color:'#1a4f1a', textColor:'#fff', bloc:'blå',    leader:'Søren Pape Poulsen'   },
+  { id:'Æ', name:'Danmarksdemokraterne', color:'#b84008', textColor:'#fff', bloc:'blå',    leader:'Inger Støjberg'       },
+  { id:'H', name:'Borgernes Parti',      color:'#0a7870', textColor:'#fff', bloc:'blå',    leader:'Sikandar Siddique'    },
+  { id:'M', name:'Moderaterne',          color:'#5a22b0', textColor:'#fff', bloc:'midten', leader:'Lars Løkke Rasmussen' },
+];
+
+// Build reactive PARTIES array from current poll
+function buildParties(pollId) {
+  const pct = getPct(pollId);
+  const seats = calcSeats(pollId);
+  return PARTY_CONFIG.map(cfg => ({
+    ...cfg,
+    pct: pct[cfg.id] || 0,
+    seats: seats[cfg.id] || 0,
+    blocColor: cfg.bloc === 'rød' ? 'var(--rod-color)' : cfg.bloc === 'blå' ? 'var(--blaa-color)' : 'var(--mid-color)',
+  }));
+}
+
+let PARTIES = buildParties('exitpoll');
 
 // Hemicycle order: left (Ø) → right (O) politically
 const POL_ORDER = ['Ø','Å','F','A','B','M','H','V','I','C','Æ','O'];
@@ -1307,6 +1502,92 @@ function buildGainersLosers() {
 }
 
 // ════════════════════════════
+// POLL SELECTOR
+// ════════════════════════════
+function buildPollSelector() {
+  const wrap = document.getElementById('poll-selector');
+  let html = '';
+  for (const m of POLL_META) {
+    const isActive = m.id === currentPollId;
+    const epClass = m.isExitPoll ? ' exitpoll' : '';
+    const badge = m.isExitPoll ? '<div class="ep-badge">Exit Poll</div>' : '';
+    html += `<button class="poll-pill${epClass}${isActive ? ' active' : ''}"
+      onclick="selectPoll('${m.id}')"
+      aria-pressed="${isActive}"
+      title="${m.name} — ${m.date}">
+      ${badge}
+      <span class="pp-name">${m.name}</span>
+      <span class="pp-meta">${m.date} &middot; ${m.n}</span>
+    </button>`;
+  }
+  wrap.innerHTML = html;
+}
+
+function selectPoll(pollId) {
+  if (pollId === currentPollId) return;
+  currentPollId = pollId;
+  PARTIES = buildParties(pollId);
+
+  // Update selector pills
+  document.querySelectorAll('.poll-pill').forEach(btn => {
+    const active = btn.getAttribute('onclick') === `selectPoll('${pollId}')`;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active);
+  });
+
+  // Update header eyebrow
+  const meta = POLL_META.find(m => m.id === pollId);
+  if (meta) {
+    const eyebrow = document.getElementById('header-eyebrow');
+    if (eyebrow) {
+      eyebrow.textContent = meta.isExitPoll
+        ? `Exit Poll — ${meta.name.replace('Exit Poll — ', '')} · ${meta.date}`
+        : `Måling: ${meta.name} · ${meta.date} · ${meta.n}`;
+    }
+    // Update poll-bars label
+    const lbl = document.getElementById('poll-bars-label');
+    if (lbl) {
+      lbl.textContent = meta.isExitPoll
+        ? 'Exit Poll · DR/Epinion · 24. marts 2026, kl. 20:00'
+        : `Måling · ${meta.name} · ${meta.date}`;
+    }
+    // Update footer source
+    const fs = document.getElementById('footer-source');
+    if (fs) {
+      fs.textContent = meta.isExitPoll
+        ? 'Data: Exit Poll DR/Epinion, 24. marts 2026, kl. 20:00 · Historik: Danmarks Statistik'
+        : `Data: ${meta.name}, ${meta.date} · Historik: Danmarks Statistik`;
+    }
+  }
+
+  // Rebuild all dynamic views
+  updateBlocBar();
+  buildHemicycle();
+  buildPollBars();
+  buildPartyPool();
+  renderCoalitionList();
+  buildHistory();
+  buildGainersLosers();
+}
+
+function updateBlocBar() {
+  let rod = 0, blaa = 0, mid = 0;
+  for (const p of PARTIES) {
+    if (p.bloc === 'rød') rod += p.seats;
+    else if (p.bloc === 'blå') blaa += p.seats;
+    else mid += p.seats;
+  }
+  const total = rod + blaa + mid + 4; // +4 Greenland/Faroe
+  const items = document.querySelectorAll('.bloc-item .bloc-seats');
+  if (items.length >= 4) {
+    items[0].textContent = rod;
+    items[1].textContent = mid;
+    items[2].textContent = blaa;
+    items[3].textContent = total;
+  }
+}
+
+// ════════════════════════════
 // TABS
 // ════════════════════════════
 function showTab(tab, btn) {
@@ -1324,6 +1605,8 @@ function showTab(tab, btn) {
 // INIT
 // ════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
+  buildPollSelector();
+  updateBlocBar();
   buildHemicycle();
   buildPollBars();
   buildPartyPool();
